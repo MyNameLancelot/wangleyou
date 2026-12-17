@@ -1,0 +1,36 @@
+{
+  "mode": "light",
+  "summary": "提交脱敏的 R2 和 Android 签名配置示例及现有局域网测试脚本",
+  "reason": "按用户确认的范围维护本地工具文件。迁移已有 R2 模板，按文件名放行两份示例和测试脚本，保留真实配置、签名材料、构建产物及源码副本的忽略规则。网站、原生应用和同步工具运行行为均不变。",
+  "behavior": false,
+  "architecture": false,
+  "verification": [
+    "git ls-files 确认 .private 仅跟踪三个指定文件。git check-ignore 确认真实配置、签名文件、发布目录、局域网构建和源码副本被忽略。逐个比对暂存文件，未检出本机 R2 账户标识、凭据、签名密码与密钥库路径。",
+    "Node 24.18.0 下 R2 示例通过 parseConfig，npm test -- scripts/r2-sync/config.test.ts 通过 3 项。签名示例通过 bash -n，四个变量与 Gradle 一致。Python 模拟启动核对了服务目录和 APK 类型，未开启网络监听。",
+    "git diff --cached --check 通过。npm run check:sdd -- --staged 首次因沙箱限制 tsx IPC 失败，沙箱外重跑通过。未执行真实 R2 同步、站点构建、浏览器、签名打包或真机测试。"
+  ],
+  "impacts": {
+    "requirements": {
+      "status": "none",
+      "reason": "不改变产品行为，签名材料仍只保存在本机。"
+    },
+    "architecture": {
+      "status": "none",
+      "reason": "凭据仍受 Git 忽略规则保护，构建与发布流程不变。"
+    },
+    "modules": {
+      "status": "updated",
+      "paths": ["scripts/r2-sync/module.md"],
+      "reason": "同步 R2 配置示例的位置及占位字段说明。"
+    },
+    "decisions": {
+      "status": "none",
+      "reason": "继续使用原有本机配置路径和签名方案。"
+    },
+    "readme": {
+      "status": "updated",
+      "paths": ["README.md", "docs/changes/README.md"],
+      "reason": "更新配置示例链接，说明局域网测试脚本的使用条件并登记本次维护。"
+    }
+  }
+}

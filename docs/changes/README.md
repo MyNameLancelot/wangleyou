@@ -1,5 +1,7 @@
 # 活动变更
 
+- [本机配置示例与局域网测试脚本](private-examples/change.json) 记录可提交的三个文件及凭据排除检查。
+
 - [R2公开媒体地址与Node运行时诊断](r2-media-delivery/spec.md)：实现及验收完成，正式相册已同步；用户于 2026-10-12 确认 R2 相册媒体接入已发布。
 
 - [首页相片旋转](home-photo-transition/spec.md)：PC、手机和平板适配与浏览器验收完成；随本次 PR 交付，网站未发布，真机/Safari未验证。

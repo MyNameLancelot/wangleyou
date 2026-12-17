@@ -39,8 +39,19 @@ npm-debug.log*
 Thumbs.db
 Desktop.ini
 
+# Local credentials and artifacts. Only share templates and the LAN test script.
+/.private/*
+!/.private/r2/
+/.private/r2/*
+!/.private/r2/config.example.json
+!/.private/android/
+/.private/android/*
+!/.private/android/signing.env.example
+!/.private/android/lan-test/
+/.private/android/lan-test/*
+!/.private/android/lan-test/server.py
+
 # Native build output and local signing material
-/.private/
 /native/android/.gradle/
 /native/android/local.properties
 /native/android/**/build/
