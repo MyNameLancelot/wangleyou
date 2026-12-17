@@ -121,7 +121,7 @@ npm run r2:sync
 
 源目录为 `dist/media/YYYY-MM-sequenceNN-相册名/`，远端保留 `media/<相册目录>/` 路径；`themes/**`、MP3、文档和其他目录均不上传、覆盖或删除。相册整个移除时也清理其历史媒体。选中单文件最大 200 MiB。
 
-首次配置：参考 [config.example.json](scripts/r2-sync/config.example.json)，将 bucket、endpoint 和密钥统一填入本机 `.private/r2/config.json`。密钥字段为 `credentials.accessKeyId`、`credentials.secretAccessKey`，可选 `credentials.sessionToken`；只接受静态值，不支持命令/角色凭据链或环境默认凭据。该文件已被 Git 忽略，建议权限为 `0600`，不使用前端 VITE 环境变量保存密钥。本机已完成合并，目标桶为 `wangleyou-media`，旧 `.private/r2/credentials` 已移除。
+首次配置时，将 [config.example.json](.private/r2/config.example.json) 复制为同目录下的 `config.json`，在副本中填写 bucket、endpoint 和密钥。密钥字段为 `credentials.accessKeyId`、`credentials.secretAccessKey`，可选 `credentials.sessionToken`；只接受静态值，不支持命令/角色凭据链或环境默认凭据。Git 忽略本机 `.private/r2/config.json`，建议权限为 `0600`，不使用前端 VITE 环境变量保存密钥。本机已完成合并，目标桶为 `wangleyou-media`，旧 `.private/r2/credentials` 已移除。
 
 构建、扫描、上传或校验失败时不执行删除；修复后重新运行同一命令即可。合法空构建会自动清空受管理媒体，缺失/不完整的 dist 则停止。删除中途失败以非零退出并保留已确认结果；工具没有远端历史备份，恢复旧媒体须先构建对应源码版本再同步。
 
@@ -213,7 +213,9 @@ apksigner verify --verbose app/build/outputs/apk/release/app-release.apk
 python3 package_family_apk.py  # 输出 app/build/outputs/apk/release/乐悠时光-v1.0.12.apk
 ```
 
-不要把示例值当成真实密码，也不要把密码写进仓库。本机已生成的家庭签名材料位于被 Git 忽略的 `.private/android/family-release.jks` 与 `.private/android/signing.env`；请将两者加密备份到仓库和电脑之外，丢失后不能用同一身份更新已安装的 App。安装 APK 时，Android 8+ 需要在设备上为接收文件的应用临时允许“安装未知应用”；首次安装和后续更新必须使用同一私钥签名。Debug 版与家庭 Release 版签名不同，已安装 Debug 版时需先卸载，其本地数据会被清除。在大陆网络仍需实际确认 GitHub 下载是否可达，安装后可关闭该来源的安装权限。
+也可将 [signing.env.example](.private/android/signing.env.example) 复制为同目录下的 `signing.env`，填入本机路径、别名和密码，在仓库根目录执行 `source .private/android/signing.env` 后再构建。已有配置时请勿覆盖。本机已生成的家庭签名材料位于被 Git 忽略的 `.private/android/family-release.jks` 与 `.private/android/signing.env`；请将两者加密备份到仓库和电脑之外，丢失后不能用同一身份更新已安装的 App。安装 APK 时，Android 8+ 需要在设备上为接收文件的应用临时允许“安装未知应用”；首次安装和后续更新必须使用同一私钥签名。Debug 版与家庭 Release 版签名不同，已安装 Debug 版时需先卸载，其本地数据会被清除。在大陆网络仍需实际确认 GitHub 下载是否可达，安装后可关闭该来源的安装权限。
+
+在仓库根目录运行 `python3 .private/android/lan-test/server.py` 可启动[局域网测试服务](.private/android/lan-test/server.py)。脚本固定监听 `192.168.1.5:8766`，只提供同目录下 `www/` 中的文件。使用前请确认电脑的 Wi-Fi 地址与测试包指向的地址一致，并在本机准备好 `www/` 中的站点和安装包。
 
 局域网真机测试包使用相同家庭签名，连接电脑静态网页服务，仅允许当前内网IP/端口的HTTP根路径，应用名称标记「乐悠时光·本地测试」。HTTP例外只存在于临时构建副本，生产源码仍只接受HTTPS线上地址。手机与电脑须同Wi-Fi且电脑服务保持运行。测试后安装同签名普通包即可换回线上地址，无需卸载；二维码和包仅本机交付，不上传公开Release。
 

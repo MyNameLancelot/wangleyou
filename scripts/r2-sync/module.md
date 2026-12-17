@@ -35,7 +35,7 @@ CLI 持有 AbortController、构建进程和 SDK 生命周期。macOS/POSIX 构�
 
 ## 主要文件、扩展与验证
 
-config.ts 负责配置；local.ts 负责文件；r2.ts 负责 S3 协议；sync.ts 负责计划和顺序；cli.ts 负责进程、锁、报告和退出。types.ts 不持有状态。config.example.json 仅含普通目标配置。
+config.ts 负责配置；local.ts 负责文件；r2.ts 负责 S3 协议；sync.ts 负责计划和顺序；cli.ts 负责进程、锁、报告和退出。types.ts 不持有状态。[配置示例](../../.private/r2/config.example.json) 中的桶名、端点和密钥均为占位值。
 
 `npx vitest run scripts/r2-sync` 覆盖真实文件、构建门禁与进程组、10,000 对象比较、本地 HTTP SDK 请求、重试和部分删除。正常项目 `npm run check`、`npm run build` 仍不连接 R2。实际服务验证须用隔离前缀并清理测试对象；正式相册同步与站点迁移分别授权。扩展分片或命令行为时同步规格及 [ADR 0008](../../docs/decisions/0008-r2-media-sync.md)，不隐式放宽删除范围。
 
